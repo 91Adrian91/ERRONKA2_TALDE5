@@ -4,6 +4,8 @@ Gida hau `Pausuak-Erronka3.docx` jatorrizko dokumentuaren bertsio laburtua da, z
 
 Tokiko abiarazteko jarraibideak [Django proiektuan](../../vulnerable-django-master/README.md) eta [Android proiektuan](../../Damn-Vulnerable-Bank-master/README.md) daude.
 
+[ESJ CI](https://github.com/91Adrian91/ERRONKA2_TALDE5/actions/workflows/esj-ci.yml) GitHub Actions lan-fluxuak Djangoren migrazioak eta probak egiaztatzen ditu, bankuaren APIaren probak exekutatzen ditu eta Androiden arazketa-APK bat sortzen du. APK fitxategia exekuzioaren **Artifacts** atalean dago, `arrue-bank-debug` izenarekin.
+
 ## Prestaketa
 
 - **Django.** Erabili Python ingurune birtual bereizia. Berrikusi mendekotasunak eta konfigurazio lokala. Prestatu proba-datuak eta egiaztatu aplikazioaren ohiko funtzioak.

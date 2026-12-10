@@ -1,0 +1,13 @@
+{
+  "name": "arrue-bank-api",
+  "private": true,
+  "scripts": {
+    "lint": "eslint --max-warnings 0 .",
+    "test": "node --test server.test.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0"
+  }
+}

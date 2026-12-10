@@ -122,10 +122,9 @@ public final class BankActivity extends Activity {
         action("Transferir saldo ficticio", () -> {
             int amount;
             try {
-                amount = Integer.parseInt(cents.getText().toString());
-                if (amount <= 0) throw new NumberFormatException();
+                amount = TransferAmount.parseCents(cents.getText().toString());
             } catch (NumberFormatException error) {
-                message("Introduce un importe positivo en céntimos.");
+                message(error.getMessage());
                 return;
             }
             String target = recipientName(recipient);

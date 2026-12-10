@@ -1,5 +1,7 @@
 from django.core.management.utils import get_random_secret_key
+
 from .settings import *
+from .settings import LOCAL_DIR, SECRET_KEY
 
 LOCAL_DIR.mkdir(exist_ok=True)
 secret_path = LOCAL_DIR / 'secret-key'

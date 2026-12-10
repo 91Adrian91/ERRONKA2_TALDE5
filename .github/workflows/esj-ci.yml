@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   django:
-    name: Django tests
+    name: Django checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -38,14 +38,21 @@ jobs:
           cache: pip
           cache-dependency-path: vulnerable-django-master/requirements.txt
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip freeze > "$RUNNER_TEMP/esj-python-resolved.txt"
+          python -m pip install ruff==0.17.6 pip-audit==2.10.1
+      - name: Static analysis with Ruff
+        run: python -m ruff check account bakery homepage manage.py
       - name: Check migrations
         run: python manage.py makemigrations --check --dry-run --settings=bakery.local
       - name: Run Django tests
         run: python manage.py test --settings=bakery.local
+      - name: Audit resolved Python dependencies
+        run: python -m pip_audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/esj-python-resolved.txt"
 
   bank-api:
-    name: Bank API tests
+    name: Bank API checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -58,11 +65,19 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
+          cache: npm
+          cache-dependency-path: Damn-Vulnerable-Bank-master/BackendServer/package-lock.json
+      - name: Install locked developer dependencies
+        run: npm ci --ignore-scripts --no-audit
+      - name: Static analysis with ESLint
+        run: npm run lint
       - name: Run Bank API tests
-        run: node --test server.test.mjs
+        run: npm test
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=low
 
   android:
-    name: Android debug build
+    name: Android checks and build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -81,9 +96,29 @@ jobs:
           if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -d "$ANDROID_HOME/build-tools/35.0.0" ]]; then
             sdkmanager --install 'platforms;android-36' 'build-tools;35.0.0'
           fi
-      - name: Build debug APK
+      - name: Run Android unit tests, Android Lint and debug build
         working-directory: Damn-Vulnerable-Bank-master/DamnVulnerableBank
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Audit locked Android dependencies with OSV-Scanner
+        working-directory: Damn-Vulnerable-Bank-master/DamnVulnerableBank
+        run: |
+          scanner="$RUNNER_TEMP/osv-scanner"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/google/osv-scanner/releases/download/v2.6.0/osv-scanner_linux_amd64 \
+            --output "$scanner"
+          printf '%s  %s\n' 'ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108' "$scanner" | sha256sum --check
+          chmod +x "$scanner"
+          "$scanner" scan source --lockfile=app/gradle.lockfile
+      - name: Upload Android test and lint reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: arrue-android-checks
+          path: |
+            Damn-Vulnerable-Bank-master/DamnVulnerableBank/app/build/test-results/testDebugUnitTest/*.xml
+            Damn-Vulnerable-Bank-master/DamnVulnerableBank/app/build/reports/lint-results-debug.html
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload debug APK
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:

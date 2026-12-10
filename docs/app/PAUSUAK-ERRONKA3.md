@@ -4,7 +4,16 @@ Gida hau `Pausuak-Erronka3.docx` jatorrizko dokumentuaren bertsio laburtua da, z
 
 Tokiko abiarazteko jarraibideak [Django proiektuan](../../vulnerable-django-master/README.md) eta [Android proiektuan](../../Damn-Vulnerable-Bank-master/README.md) daude.
 
-[ESJ CI](https://github.com/91Adrian91/ERRONKA2_TALDE5/actions/workflows/esj-ci.yml) GitHub Actions lan-fluxuak Djangoren migrazioak eta probak egiaztatzen ditu, bankuaren APIaren probak exekutatzen ditu eta Androiden arazketa-APK bat sortzen du. APK fitxategia exekuzioaren **Artifacts** atalean dago, `arrue-bank-debug` izenarekin.
+## App CI kontrol-zerrenda
+
+- [x] [GitHub Actions lan-fluxua](https://github.com/91Adrian91/ERRONKA2_TALDE5/actions/workflows/esj-ci.yml) konfiguratuta.
+- [x] Androiden arazketa-APKren konpilazio automatikoa.
+- [x] Androiden JUnit probak eta Django zein bankuaren APIaren probak.
+- [x] Kodearen analisi estatikoa Ruff, ESLint eta Android Lint bidez.
+- [x] Mendekotasunen ahultasun ezagunen analisia: Pythonen ebatzitako paketeak `pip-audit` bidez, npm-ekoak `npm audit` bidez eta Gradleren `debug` konfigurazioko aplikazio- eta proba-mendekotasunak OSV-Scanner bidez.
+- [x] Egiaztapen automatikoak `app/desarrollo` adarreko `push`-etan eta `main` edo `app/desarrollo` helburu duten `pull request`-etan, ESJ fitxategiak aldatzean.
+
+Exekuzioaren **Artifacts** atalean `arrue-bank-debug` APK fitxategia eta `arrue-android-checks` Androiden proba- eta lint-txostenak daude.
 
 ## Prestaketa
 

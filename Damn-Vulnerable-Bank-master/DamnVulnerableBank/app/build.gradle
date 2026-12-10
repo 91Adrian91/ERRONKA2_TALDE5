@@ -19,3 +19,13 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 }
+
+configurations.configureEach {
+    if (name == 'debugUnitTestRuntimeClasspath' || name == 'debugRuntimeClasspath') {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -2,6 +2,8 @@
 
 Gida hau `Pausuak-Erronka3.docx` jatorrizko dokumentuaren bertsio laburtua da, zuzenketen egiaztapenean eta entregaren ebidentzietan oinarritua.
 
+Tokiko abiarazteko jarraibideak [Django proiektuan](../../vulnerable-django-master/README.md) eta [Android proiektuan](../../Damn-Vulnerable-Bank-master/README.md) daude.
+
 ## Prestaketa
 
 - **Django.** Erabili Python ingurune birtual bereizia. Berrikusi mendekotasunak eta konfigurazio lokala. Prestatu proba-datuak eta egiaztatu aplikazioaren ohiko funtzioak.

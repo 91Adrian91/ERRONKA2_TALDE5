@@ -1,6 +1,6 @@
 # Android eta Django aplikazioen segurtasun-auditoria
 
-Azterketak **Damn Vulnerable Bank** Android aplikazioa eta haren APIa, **Vulnerable Django** web-aplikazioa eta laborategiko konfigurazioa hartzen ditu barne. Jatorrizko `SEGURTASUN-AUDITORIA-ANDROID.docx` txosteneko 30 aurkikuntzak eta dagozkien konponbide-proposamenak jasotzen ditu dokumentu honek.
+Azterketak **Damn Vulnerable Bank** Android aplikazioa eta haren APIa, **Vulnerable Django** web-aplikazioa eta laborategiko konfigurazioa hartzen ditu barne. Dokumentuak jatorrizko `SEGURTASUN-AUDITORIA-ANDROID.docx` txosteneko 30 aurkikuntza nagusiak eta Django eranskineko 10 sarrerak jasotzen ditu, konponbide-proposamenekin batera.
 
 ## Laburpen exekutiboa
 
@@ -52,6 +52,23 @@ Aurkikuntzak jatorrizko azterketan jasotako behaketak dira. Konponbideak eta egi
 | 27 | Logek erantzun sentikorrak ikusgai uzten dituzte. | Kendu gorputz sentikorrak logetatik eta mugatu ekoizpeneko logen edukia. |
 | 28 | Biometriaren kontrola interfazera mugatzen da. | Lotu biometria babestutako baliabidearen erabilerari eta egiaztatu baimena zerbitzarian. |
 | 30 | SDKaren eta mendekotasunen bertsio zaharrak. | Eguneratu bateragarritasuna egiaztatuz eta mantendu mendekotasunen inbentarioa. |
+
+## Django eranskina
+
+Jatorrizko zenbakiak mantendu dira. 31–35 sarrerek aurreko aurkikuntzak zabaltzen dituzte, eta dagozkien zuzenketa beretan landu daitezke.
+
+| Zk. | Aurkikuntza edo osagarria | Gomendatutako zuzenketa |
+| --- | --- | --- |
+| 31 | Deserializazioaren kontrola (1. aurkikuntza). | Egiaztatu sarrera ez-fidagarri guztiek datu-formatu eta eskema esplizituak erabiltzen dituztela. |
+| 32 | Saio-hasieraren ondorengo birbideratzea (12. aurkikuntza). | Egiaztatu ohiko saio-hasierak eta helmuga lehenetsiak behar bezala funtzionatzen dutela. |
+| 33 | Ekoizpeneko `DEBUG`, `SECRET_KEY` eta `ALLOWED_HOSTS` (13. aurkikuntza). | Definitu ekoizpeneko ostalari baimenduak eta egiaztatu konfigurazioa hedapenaren aurretik. |
+| 34 | Igotako fitxategien mugak (14. aurkikuntza). | Egiaztatu tamaina- eta formatu-mugak zerbitzarian aplikatzen direla. |
+| 35 | 404 erantzunaren tratamendua (15. aurkikuntza). | Gehitu falta diren baliabideetarako erregresio-proba. |
+| 36 | Saio-hasierako saiakerak mugatu gabe. | Ezarri saiakera-mugak eta egiaztatu saio-hasiera arruntak funtzionatzen duela. |
+| 37 | CSRF eta saio-cookieen konfigurazioa osatu gabe. | Egiaztatu CSRF babesa egoera aldatzen duten formularioetan eta konfiguratu cookieak HTTPS hedapenerako. |
+| 38 | SQLite fitxategiaren kudeaketa ekoizpenean. | Bereizi garapeneko datuak, ez sartu datu-basea biltegian eta dokumentatu baimenak, migrazioak eta segurtasun-kopiak. |
+| 39 | Mendekotasun zaharrak eta proba automatiko gutxi. | Eguneratu mendekotasunak, gehitu aldizkako berrikuspena eta estali saioak, igoerak eta bilaketak erregresio-probekin. |
+| 40 | Erregistro-inprimakiak baliozkotze-erroreak galtzen ditu. | Mantendu baliozkotutako inprimakia errorea dagoenean eta erakutsi eremu bakoitzeko mezua. |
 
 ## Zuzenketak onartzeko egiaztapenak
 

@@ -1,37 +1,12 @@
-{% extends 'base/account_base.html'%}
-{% block content %}				
-				<div class="d-flex justify-content-center form_container">
-					<form method='POST' action="{% url 'accounts:login' %}">
-						<div class="input-group mb-3">
-							<div class="input-group-append">
-								<span class="input-group-text"><i class="fas fa-user"></i></span>
-							</div>
-							{% csrf_token %}
-							{{ form.username }}
-						</div>
-						<div class="input-group mb-3">
-							<div class="input-group-append">
-								<span class="input-group-text"><i class="fas fa-key"></i></span>
-							</div>
-							{{ form.password }}
-						</div>
-						{% if next %}
-							<input type="hidden" name="next" value="{{ next }}">
-						{% endif %}
-						<!-- <div class="form-group">
-							<div class="custom-control custom-checkbox">
-								<input type="checkbox" class="custom-control-input" id="customControlInline">
-								<label class="custom-control-label" for="customControlInline">Remember me</label>
-							</div>
-						</div> -->
-						{{ form.non_field_errors }}
-						{{ form.username.errors }}
-						{{ form.password.errors }}
-							<div class="d-flex justify-content-center mt-3 login_container">
-								<button type="submit" name="button" class="btn login_btn">Log in</button>
-				   </div>
-					</form>
-				</div>
+{% extends 'base/account_base.html' %}
+
+{% block content %}
+  <h1>Log in</h1>
+  <form class="bakery-form" method="post" action="{% url 'accounts:login' %}">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% include 'base/form_fields.html' %}
+    <button type="submit" class="btn bakery-primary">Log in</button>
+  </form>
+  <p class="account-link">New here? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
 {% endblock %}
-		
-				

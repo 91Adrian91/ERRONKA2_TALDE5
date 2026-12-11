@@ -1,0 +1,99 @@
+.bakery-site {
+  --paper: #f8f4ed;
+  --ink: #2e2219;
+  --muted: #6a5648;
+  --accent: #784728;
+  --border: #a68d79;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.bakery-site h1, .bakery-site h2 {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.bakery-site a { color: var(--accent); }
+.bakery-site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bakery-site .bakery-primary {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.bakery-site .bakery-primary:hover { color: #fff; background: #59321c; }
+.bakery-site .btn {
+  border-radius: .55rem;
+  padding: .6rem .9rem;
+  font: 600 .9rem/1.4 system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.bakery-site #mainNav { position: relative; background: #fffaf5; border-bottom: 1px solid #e6d9cd; }
+.bakery-site #mainNav .navbar-brand, .bakery-brand { color: var(--accent); font: bold 1.25rem Georgia, serif; }
+.bakery-site #mainNav .navbar-nav > li.nav-item > a { color: var(--ink); text-transform: none; font-size: .9rem; }
+.bakery-nav { align-items: center; gap: .55rem; }
+.bakery-nav .form-control { border-radius: .55rem; border-color: var(--border); width: clamp(7rem, 11vw, 11rem); }
+.bakery-site .btn-outline-success { color: var(--accent); border-color: var(--accent); }
+.bakery-site .btn-success, .bakery-site .btn-outline-success:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+.bakery-site .bakery-hero {
+  margin-bottom: 0;
+  background: #4a3022 url('../img/home-bg.jpg') center / cover no-repeat;
+}
+
+.bakery-site .bakery-hero .overlay { background: #261b14; opacity: .73; }
+.bakery-site .bakery-hero .site-heading { padding: clamp(3rem, 8vw, 6rem) 0; }
+.bakery-site .bakery-hero .site-heading h1 { margin-bottom: .45rem; font-size: clamp(2.4rem, 6vw, 3.75rem); }
+.bakery-site .bakery-hero .subheading { font: 400 1.1rem/1.5 system-ui, sans-serif; }
+.bakery-main { padding: 2rem 0; }
+
+.recipe-card, .share-card, .account-card {
+  background: #fff;
+  border: 1px solid #e6d9cd;
+  border-radius: .85rem;
+  padding: clamp(1.15rem, 4vw, 2rem);
+}
+
+.recipe-card + .recipe-card { margin-top: 1rem; }
+.recipe-card h2 { font-size: 1.65rem; margin-bottom: .6rem; overflow-wrap: anywhere; }
+.recipe-card p { margin: 0 0 .6rem; overflow-wrap: anywhere; }
+.recipe-card .recipe-meta { color: var(--muted); font-size: .9rem; margin: 0; }
+.recipe-card-photo { display: block; width: 100%; max-height: 17rem; object-fit: cover; border-radius: .55rem; margin-bottom: 1rem; }
+.empty-recipes { text-align: center; padding-block: 2.5rem; }
+.empty-recipes h2 { margin-bottom: 1.1rem; }
+.bakery-site .bakery-footer { text-align: center; padding: 1.25rem; border-top: 1px solid #e6d9cd; }
+
+.bakery-account { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 1.25rem; }
+.account-card { width: min(100%, 29rem); min-width: 0; box-shadow: 0 12px 30px #4a302212; overflow-wrap: anywhere; }
+.account-card h1 { font-size: 2rem; margin: .75rem 0 1.25rem; }
+.share-card { max-width: 44rem; margin: 0 auto; }
+.bakery-form label { display: block; font-weight: 600; }
+.bakery-form input:not([type='hidden']), .bakery-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  padding: .55rem .75rem;
+  color: var(--ink);
+  background: #fffaf5;
+  font: inherit;
+}
+
+.bakery-form textarea { resize: vertical; }
+.bakery-form .field-help, .bakery-form .errorlist, .account-link { font-size: .9rem; }
+.bakery-form .field-help, .account-link { color: var(--muted); margin: .4rem 0 0; }
+.bakery-form .errorlist { color: #9c2524; margin: .45rem 0 0; }
+.account-card .bakery-primary { width: 100%; }
+.account-link { margin: 1.15rem 0 0; }
+.account-link a { text-decoration: underline; }
+
+@media (max-width: 991.98px) {
+  .bakery-nav { align-items: stretch; margin-top: .75rem; }
+  .bakery-nav .form-inline { display: flex; gap: .4rem; }
+  .bakery-nav .form-control { flex: 1 1 6rem; width: auto; margin: 0; }
+}

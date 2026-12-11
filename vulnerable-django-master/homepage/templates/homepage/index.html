@@ -7,29 +7,19 @@
       <div class="col-lg-8 col-md-10 mx-auto">
 
         {% for article in articles %}
-        <div class="post-preview">
-          <a href="{% url 'articles:detail' slug=article.slug %}">
-            <h2 class="post-title">
-              {{ article.title }}
-            </h2>
-            {% if article.thumb %}<img width="304" height="236" class="img-thumbnail" src="{{ article.thumb.url }}" alt="">{% endif %}
-            <p>{{ article.snippet }}</p>
-          </a>
-          <p class="post-meta">Posted by
-            <a href="#">{{ article.author }}</a>
-            on {{ article.date }}</p>
-        </div>
-        <hr>
+          {% include 'homepage/recipe_card.html' with recipe=article only %}
+        {% empty %}
+          <div class="recipe-card empty-recipes">
+            <h2>No recipes yet</h2>
+            {% if user.is_authenticated %}
+              <a class="btn bakery-primary" href="{% url 'articles:share' %}">Share the first recipe</a>
+            {% else %}
+              <a class="btn bakery-primary" href="{% url 'accounts:signup' %}">Sign up to share a recipe</a>
+            {% endif %}
+          </div>
         {% endfor %}
-        <!-- Pager -->
-        <div class="clearfix">
-          <a class="btn btn-primary float-right" href="#">Older Posts &rarr;</a>
-        </div>
       </div>
     </div>
   </div>
 
-  <hr>
-
-  <!-- Footer -->
 {% endblock %}

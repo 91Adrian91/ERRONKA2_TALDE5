@@ -1,0 +1,16 @@
+<resources>
+    <color name="bank_background">#F3F7F5</color>
+    <color name="bank_surface">#FFFFFF</color>
+    <color name="bank_accent">#146153</color>
+    <color name="bank_accent_surface">#E0EEE7</color>
+    <color name="bank_text">#182C25</color>
+    <color name="bank_muted">#496159</color>
+    <color name="bank_border">#90A79D</color>
+
+    <style name="Theme.ArrueBank" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/bank_accent</item>
+        <item name="android:windowBackground">@color/bank_background</item>
+        <item name="android:statusBarColor">@color/bank_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

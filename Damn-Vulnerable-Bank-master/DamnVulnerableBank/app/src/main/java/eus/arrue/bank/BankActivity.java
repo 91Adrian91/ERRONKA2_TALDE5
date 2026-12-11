@@ -1,8 +1,15 @@
 package eus.arrue.bank;
 
 import android.app.Activity;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -41,49 +48,100 @@ public final class BankActivity extends Activity {
     private void resetScreen(String title) {
         ScrollView scroll = new ScrollView(this);
         scroll.setFitsSystemWindows(true);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(getColor(R.color.bank_background));
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        int margin = Math.round(24 * getResources().getDisplayMetrics().density);
+        int margin = dp(24);
         content.setPadding(margin, margin, margin, margin);
         scroll.addView(content);
         setContentView(scroll);
-        addText(title, 24);
+        TextView heading = addText(title, 28);
+        heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) heading.setAccessibilityHeading(true);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void addItem(View view, int topMargin) {
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        layout.topMargin = dp(topMargin);
+        content.addView(view, layout);
+    }
+
+    private GradientDrawable surface(int fill, int border) {
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(fill);
+        background.setCornerRadius(dp(12));
+        if (border != Color.TRANSPARENT) background.setStroke(dp(1), border);
+        return background;
     }
 
     private TextView addText(String value, int size) {
         TextView view = new TextView(this);
         view.setText(value);
         view.setTextSize(size);
-        content.addView(view);
+        view.setTextColor(getColor(R.color.bank_text));
+        addItem(view, 8);
         return view;
     }
 
     private EditText input(String label, int type) {
         EditText field = new EditText(this);
-        field.setHint(label);
-        field.setContentDescription(label);
+        field.setId(View.generateViewId());
         field.setInputType(type);
         field.setSingleLine(true);
         field.setSaveEnabled(false);
-        content.addView(field);
+        field.setMinHeight(dp(48));
+        field.setPadding(dp(14), dp(10), dp(14), dp(10));
+        field.setTextSize(16);
+        field.setTextColor(getColor(R.color.bank_text));
+        field.setBackground(surface(getColor(R.color.bank_surface), getColor(R.color.bank_border)));
+        field.setOnFocusChangeListener((view, focused) -> field.setBackground(surface(
+                getColor(R.color.bank_surface), getColor(focused ? R.color.bank_accent : R.color.bank_border))));
+        TextView caption = new TextView(this);
+        caption.setText(label);
+        caption.setTextColor(getColor(R.color.bank_text));
+        caption.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        caption.setTextSize(14);
+        caption.setLabelFor(field.getId());
+        addItem(caption, 16);
+        addItem(field, 6);
         return field;
     }
 
     private void action(String label, Runnable task) {
+        action(label, false, task);
+    }
+
+    private void action(String label, boolean primary, Runnable task) {
         Button button = new Button(this);
         button.setText(label);
+        button.setAllCaps(false);
+        button.setTextSize(15);
+        button.setMinHeight(dp(48));
+        button.setPadding(dp(12), dp(10), dp(12), dp(10));
+        button.setTextColor(primary ? Color.WHITE : getColor(R.color.bank_accent));
+        button.setStateListAnimator(null);
+        GradientDrawable background = surface(getColor(primary ? R.color.bank_accent : R.color.bank_surface),
+                primary ? Color.TRANSPARENT : getColor(R.color.bank_border));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(primary ? 0x33FFFFFF : 0x26146153), background, null));
         button.setOnClickListener(view -> {
             if (!busy) task.run();
         });
-        content.addView(button);
+        addItem(button, 10);
     }
 
     private void showLogin() {
         resetScreen("Arrue Bank Lab");
-        addText("Cuentas y saldo ficticios para pruebas locales.", 16);
+        TextView description = addText("Cuentas y saldo ficticios para pruebas locales.", 16);
+        description.setTextColor(getColor(R.color.bank_muted));
         EditText username = input("Usuario", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         EditText password = input("Contraseña (mínimo 12 caracteres)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        action("Iniciar sesión", () -> {
+        action("Iniciar sesión", true, () -> {
             JSONObject credentials = credentials(username, password);
             call("POST", "login", credentials, result -> {
                 token = result.getString("token");
@@ -104,6 +162,9 @@ public final class BankActivity extends Activity {
     private void showAccount() {
         resetScreen("Tu cuenta");
         TextView balance = addText("Cargando saldo…", 20);
+        balance.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        balance.setPadding(dp(16), dp(14), dp(16), dp(14));
+        balance.setBackground(surface(getColor(R.color.bank_accent_surface), Color.TRANSPARENT));
         Runnable refresh = () -> call("GET", "account", null, result -> balance.setText(
                 result.getString("username") + " · " + formatCents(result.getInt("balance"))));
         action("Actualizar saldo", refresh);
@@ -119,7 +180,7 @@ public final class BankActivity extends Activity {
             showDetails("Beneficiarios", details);
         }));
         EditText cents = input("Importe en céntimos", InputType.TYPE_CLASS_NUMBER);
-        action("Transferir saldo ficticio", () -> {
+        action("Transferir saldo ficticio", true, () -> {
             int amount;
             try {
                 amount = TransferAmount.parseCents(cents.getText().toString());
@@ -165,7 +226,7 @@ public final class BankActivity extends Activity {
     private void showDetails(String title, StringBuilder details) {
         resetScreen(title);
         addText(details.length() == 0 ? "Todavía no hay registros." : details.toString(), 16);
-        action("Volver a la cuenta", this::showAccount);
+        action("Volver a la cuenta", true, this::showAccount);
     }
 
     private void clearSession() {

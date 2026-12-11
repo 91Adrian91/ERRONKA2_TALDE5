@@ -1,5 +1,9 @@
 {% extends 'base/base.html' %}
 
+{% block page_title %}Search recipes · [Un]baked{% endblock %}
+{% block hero_title %}Search recipes{% endblock %}
+{% block hero_subtitle %}Find ideas by ingredient or recipe name.{% endblock %}
+
 {% block content %}
 
 <!-- Main Content -->
@@ -7,27 +11,15 @@
     <div class="row">
       <div class="col-lg-8 col-md-10 mx-auto">
         {% for result in results %}
-        <div class="post-preview">
-          <a href="{% url 'articles:detail' slug=result.slug %}">
-            <h2 class="post-title">
-              {{ result.title }}
-            </h2>
-            {% if result.thumb %}<img width="200" class="img-thumbnail" src="{{ result.thumb.url }}" alt="">{% endif %}
-            <p>{{ result.snippet }}</p>
-          </a>
-          <p class="post-meta">Posted by
-            <a href="#">{{ result.author }}</a>
-            on {{ result.date }}</p>
-        </div>
-        <hr>
+          {% include 'homepage/recipe_card.html' with recipe=result only %}
+        {% empty %}
+          <div class="recipe-card empty-recipes">
+            <h2>No matching recipes</h2>
+            <a href="{% url 'articles:home' %}">Browse all recipes</a>
+          </div>
         {% endfor %}
-        <!-- Pager -->
-        <div class="clearfix">
-          <a class="btn btn-primary float-right" href="#">Older Posts &rarr;</a>
-        </div>
       </div>
     </div>
   </div>
 
-  <hr>
 {% endblock %}

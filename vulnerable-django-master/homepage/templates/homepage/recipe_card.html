@@ -1,0 +1,8 @@
+<article class="recipe-card">
+  <a href="{% url 'articles:detail' slug=recipe.slug %}" class="recipe-card-link">
+    {% if recipe.thumb %}<img class="recipe-card-photo" loading="lazy" src="{{ recipe.thumb.url }}" alt="">{% endif %}
+    <h2>{{ recipe.title }}</h2>
+  </a>
+  <p>{{ recipe.snippet }}</p>
+  <p class="recipe-meta">{{ recipe.author }} · <time datetime="{{ recipe.date|date:'c' }}">{{ recipe.date|date:'M j, Y' }}</time></p>
+</article>

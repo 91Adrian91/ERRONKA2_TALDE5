@@ -223,8 +223,9 @@ export function createBankServer(path) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+    const bindAddress = process.env.ARRUE_BANK_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1';
     mkdirSync(localDirectory, { recursive: true });
-    createBankServer(`${localDirectory}/bank.sqlite3`).listen(port, '127.0.0.1', () => {
+    createBankServer(`${localDirectory}/bank.sqlite3`).listen(port, bindAddress, () => {
         console.log(`API de demostración: http://127.0.0.1:${port}/api/health`);
     });
 }

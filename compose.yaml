@@ -1,0 +1,5 @@
+name: arrue-web
+
+include:
+  - '${ARRUE_WEB_DIR:-../web-desarrollo}/compose.yaml'
+  - ./compose.apps.yaml

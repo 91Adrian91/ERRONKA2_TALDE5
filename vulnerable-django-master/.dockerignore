@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!manage.py
+!account/
+!bakery/
+!homepage/
+!templates/
+!assets/
+**/__pycache__/
+**/*.py[cod]

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Ejecutar', 'Api', 'Comprobar')] [string] $Modo = 'Ejecutar',
+    [ValidateSet('Ejecutar', 'Api', 'Comprobar', 'Instalar')] [string] $Modo = 'Ejecutar',
     [string] $Gradle,
     [string] $Dispositivo
 )
@@ -7,9 +7,14 @@ param(
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    $node = (Get-Command node -CommandType Application -ErrorAction Stop).Source
-    $nodeVersion = & $node -p 'process.versions.node'
-    if ($LASTEXITCODE -ne 0 -or [version]$nodeVersion -lt [version]'24.0.0') { throw 'Instala Node.js 24 o posterior.' }
+    if ($Modo -eq 'Instalar') {
+        $health = Invoke-RestMethod -Uri 'http://127.0.0.1:3000/api/health' -TimeoutSec 5
+        if (-not $health.ok) { throw 'La API de Arrue debe estar disponible en 127.0.0.1:3000.' }
+    } else {
+        $node = (Get-Command node -CommandType Application -ErrorAction Stop).Source
+        $nodeVersion = & $node -p 'process.versions.node'
+        if ($LASTEXITCODE -ne 0 -or [version]$nodeVersion -lt [version]'24.0.0') { throw 'Instala Node.js 24 o posterior.' }
+    }
     if ($Modo -ne 'Api') {
         $sdk = $env:ANDROID_HOME
         if (-not $sdk) { $sdk = $env:ANDROID_SDK_ROOT }
@@ -47,6 +52,7 @@ try {
         & $adbPath @adbSelection shell am start -n 'eus.arrue.bank/.BankActivity'
         if ($LASTEXITCODE -ne 0) { throw 'No se pudo abrir la aplicación.' }
     }
+    if ($Modo -eq 'Instalar') { return }
     & $node BackendServer/server.mjs
     if ($LASTEXITCODE -ne 0) { throw 'La API local se ha detenido con un error.' }
 } finally {

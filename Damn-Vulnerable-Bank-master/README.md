@@ -19,6 +19,8 @@ El script compila e instala el APK de depuración, abre la aplicación y ejecuta
 
 El primer comando ejecuta solo la API y el segundo prueba la API y compila Android sin instalar el APK. También puedes abrir `DamnVulnerableBank` en Android Studio.
 
+Si la API ya está en marcha en Docker, usa `arrancar.ps1 -Modo Instalar` para compilar, instalar y abrir la app con esa API.
+
 ## Alcance
 
 - La API usa consultas parametrizadas, transacciones atómicas, hashes `scrypt`, sesiones opacas con caducidad y límites de intentos. Guarda los datos en `.local/bank.sqlite3`.

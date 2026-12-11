@@ -4,6 +4,8 @@ Gida hau `Pausuak-Erronka3.docx` jatorrizko dokumentuaren bertsio laburtua da, z
 
 Tokiko abiarazteko jarraibideak [Django proiektuan](../../vulnerable-django-master/README.md) eta [Android proiektuan](../../Damn-Vulnerable-Bank-master/README.md) daude.
 
+Erakustaldiko zerbitzu guztiak batera abiarazteko, ikusi [Arrueren Docker ingurune bateratua](DOCKER-ARRUE.md).
+
 ## App CI kontrol-zerrenda
 
 - [x] [GitHub Actions lan-fluxua](https://github.com/91Adrian91/ERRONKA2_TALDE5/actions/workflows/esj-ci.yml) konfiguratuta.

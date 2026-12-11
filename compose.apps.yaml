@@ -1,0 +1,40 @@
+services:
+  django:
+    build: ./vulnerable-django-master
+    ports:
+      - '127.0.0.1:8000:8000'
+    volumes:
+      - django_data:/app/.local
+    networks:
+      - django_local
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+  bank-api:
+    build: ./Damn-Vulnerable-Bank-master/BackendServer
+    environment:
+      ARRUE_BANK_CONTAINER: '1'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - bank_data:/app/.local
+    networks:
+      - bank_local
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(async response => { if (!response.ok || !(await response.json()).ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; });"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  django_data:
+  bank_data:
+
+networks:
+  django_local:
+  bank_local:
